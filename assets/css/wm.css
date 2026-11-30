@@ -1,0 +1,55 @@
+/* Section wordmarks: logo-style headings with motion (see tools/wm.py) */
+.wm{--wmbg:#F5F1EA;margin:.1em 0 .35em}
+.wm-w{display:flex;align-items:baseline;font:800 clamp(64px,9.5vw,150px)/1 Manrope,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.wm-w .L{display:inline-block;opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px);transition:transform .9s cubic-bezier(.2,.9,.2,1.15),opacity .5s,filter .6s;transition-delay:calc(var(--i)*75ms)}
+.wm-w svg.G{overflow:visible;align-self:baseline}
+.wm.in .L{opacity:1;transform:none;filter:none}
+.wm-t{font:400 clamp(20px,2.2vw,30px)/1.15;padding-top:.15em 'Instrument Serif',serif;font-style:italic;color:#E8622C;margin-top:.35em;opacity:0;transform:translateY(10px);transition:opacity .7s .55s,transform .7s .55s}
+.wm.in .wm-t{opacity:1;transform:none}
+.wm:not(.in) *{animation-play-state:paused!important}
+/* PLAY: triangle pops in, then breathes */
+.wm-play .tri{transform-box:fill-box;transform-origin:center;animation:wmPop .6s cubic-bezier(.2,1.6,.4,1) .5s both,wmBreath 1.6s ease-in-out 1.2s infinite}
+@keyframes wmPop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes wmBreath{50%{transform:scale(.8);opacity:.6}}
+/* STORY: road draws, lane flows, car drives */
+.wm-road path:first-child{stroke-dasharray:300;animation:wmDraw 1.4s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes wmDraw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.wm-road .lane{animation:wmLane .9s linear 1.4s infinite;opacity:0;animation-fill-mode:both}
+@keyframes wmLane{from{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-24;opacity:1}}
+.wm-road .car{animation:wmDrive 5s ease-in-out 1.4s infinite alternate both}
+@keyframes wmDrive{from{offset-distance:0%}to{offset-distance:100%}}
+/* WORKED: arrow shoots up, then nudges */
+.wm-k .arr{animation:wmShoot .7s cubic-bezier(.2,1.4,.4,1) .55s both,wmNudge 1.6s ease-in-out 1.4s infinite}
+@keyframes wmShoot{from{transform:translate(-26px,30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wmNudge{50%{transform:translate(4px,-5px)}}
+/* CRM: cycle winds in, then keeps turning */
+.wm-c .cyc{transform-origin:50px 50px;animation:wmWind 1.2s cubic-bezier(.2,.9,.2,1) .1s both,wmSpin 6s linear 1.3s infinite}
+@keyframes wmWind{from{transform:rotate(-300deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes wmSpin{to{transform:rotate(360deg)}}
+/* ONE: six team dots light up in turn, me pulses */
+.wm-one .dot{fill:var(--wmbg);animation:wmLit 3s ease-in-out calc(1s + var(--d)*.5s) infinite}
+@keyframes wmLit{0%,100%{fill:var(--wmbg)}12%,30%{fill:#FDCA01}}
+.wm-one .me{transform-box:fill-box;transform-origin:center;animation:wmPop .5s cubic-bezier(.2,1.6,.4,1) .6s both,wmBreath 2s ease-in-out 1.2s infinite}
+/* AI: cursor types in and blinks */
+.wm-ai .cur{transform-box:fill-box;transform-origin:bottom;animation:wmType .35s steps(4) .4s both,wmBlink 1.05s steps(1) .9s infinite}
+@keyframes wmType{from{transform:scaleY(0)}to{transform:none}}
+@keyframes wmBlink{0%,64%{opacity:1}65%,100%{opacity:0}}
+/* reel: spools spin, film runs */
+.wm-reel .spool{animation:wmSpin 2.4s linear .4s infinite}
+.wm-reel .film{animation:wmFilm .6s linear infinite}
+@keyframes wmFilm{to{stroke-dashoffset:-11}}
+/* skills: bars rise, tip bounces */
+.wm-bars .wb1,.wm-bars .wb2{transform-box:fill-box;transform-origin:bottom;animation:wmRise .9s cubic-bezier(.2,1.3,.3,1) both}
+.wm-bars .wb1{animation-delay:.4s}.wm-bars .wb2{animation-delay:.6s}
+.wm-bars .tip{animation:wmShoot .5s ease-out 1.1s both,wmNudgeY 1.4s ease-in-out 1.7s infinite}
+@keyframes wmRise{from{transform:scaleY(.05)}to{transform:none}}
+@keyframes wmNudgeY{50%{transform:translateY(-6px)}}
+/* goal: ball rolls in, small bounce */
+.wm-ball .ball{transform-origin:50px 50px;animation:wmRoll 1.3s cubic-bezier(.2,.8,.3,1) .2s both,wmHop 2.4s ease-in-out 1.6s infinite}
+@keyframes wmRoll{from{transform:translateX(-260px) rotate(-540deg)}to{transform:none}}
+@keyframes wmHop{0%,70%,100%{transform:none}80%{transform:translateY(-14px)}90%{transform:translateY(0) scaleY(.92)}}
+/* growing: leaves sprout, then sway */
+.wm-bud .bud{transform-origin:22px 32px;animation:wmSprout .9s cubic-bezier(.2,1.5,.4,1) .7s both,wmSway 3s ease-in-out 1.6s infinite}
+@keyframes wmSprout{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes wmSway{50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.wm *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}

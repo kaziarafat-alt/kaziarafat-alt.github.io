@@ -16,6 +16,9 @@
 #m .m3div i{width:34%;height:1.5px;background:linear-gradient(90deg,transparent,#E8622C)}
 #m .m3div i:last-child{background:linear-gradient(90deg,#E8622C,transparent)}
 #m .m3div b{width:7px;height:7px;border-radius:50%;background:#FDCA01;box-shadow:0 0 10px #FDCA01}
+#m .wm-m .wm-w{font-size:46px}
+#m .wm-m{margin:4px 0 8px}
+#m .wm-m .wm-t{font-size:15px;margin-top:9px}
 #m .m3foot{text-align:center;color:#8a847c;font:500 11px Manrope;padding:22px 0 96px;background:#121110}
 }
 @media (max-width:760px){
