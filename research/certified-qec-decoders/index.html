@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research: AI that looks 99.9% right still fails the easy cases · Kazi Yeasir Arafat</title>
+<meta name="description" content="Our research paper (arXiv 2612.11630), explained simply: we found hidden failures in AI quantum-computer decoders and removed them with certified training.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="New research paper: AI that looks 99.9% right still fails the easy cases">
+<meta property="og:description" content="We checked every simple error case in AI quantum-computer decoders, found the hidden failures, and trained them away. arXiv 2612.11630 · ZynoTech Intelligence.">
+<meta property="og:image" content="https://kaziarafat-alt.github.io/research/certified-qec-decoders/cover.png">
+<meta property="og:url" content="https://kaziarafat-alt.github.io/research/certified-qec-decoders/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<style>
+  
+  * { box-sizing:border-box; }
+  body { margin:0; color:#1b2430; font:10.6pt/1.5 "Segoe UI", Arial, sans-serif; }
+  .tag { font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; color:#2563eb; font-weight:700; }
+  h1 { font-size:19pt; line-height:1.2; margin:3px 0 4px; }
+  .by { color:#5b6675; font-size:8.8pt; margin:0 0 10px; }
+  h2 { font-size:12.5pt; margin:13px 0 6px; color:#0f172a; }
+  h2 .n { display:inline-block; width:22px; height:22px; border-radius:50%; background:#2563eb; color:#fff; text-align:center; line-height:22px; font-size:10pt; margin-right:6px; }
+  p { margin:0 0 6px; }
+  .big { font-size:11.5pt; background:#eef4ff; border-left:4px solid #2563eb; padding:9px 13px; border-radius:6px; margin:0 0 4px; }
+  .row { display:flex; gap:10px; }
+  .row > div { flex:1; border:1px solid #e3e7ec; border-radius:9px; padding:9px 11px; }
+  .row h3 { font-size:10.8pt; margin:0 0 3px; }
+  .row p { font-size:9.8pt; color:#475569; margin:0; }
+  svg { width:100%; height:auto; display:block; }
+  ul { margin:2px 0 6px; padding-left:18px; } li { margin:2px 0; }
+  .nums { display:flex; gap:8px; margin-top:4px; }
+  .num { flex:1; border:1px solid #e3e7ec; border-radius:9px; padding:8px 6px; text-align:center; }
+  .num b { display:block; font-size:16pt; line-height:1.15; }
+  .num span { font-size:8.6pt; color:#475569; display:block; }
+  .red b { color:#dc2626; } .green b { color:#16a34a; } .blue b { color:#2563eb; }
+  table { width:100%; border-collapse:collapse; font-size:9.6pt; }
+  td { padding:4px 6px; border-bottom:1px solid #e3e7ec; vertical-align:top; }
+  td:first-child { font-weight:600; width:24%; }
+  .page2 { }
+  .page2 h2 { margin:8px 0 4px; }
+  .page2 td { padding:3px 6px; }
+  .page2 svg { width:80%; margin:0 auto; }
+  .page2 .num b { font-size:15pt; }
+  .page2 ul { margin:0 0 4px; }
+  .final { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:9px; padding:9px 13px; font-size:11pt; margin-top:10px; }
+  .foot { margin-top:8px; font-size:8pt; color:#64748b; }
+
+  body { background:#f4f1ea; font-size:16px; }
+  .wrap { max-width:880px; margin:0 auto; padding:28px 20px 60px; }
+  .back { font:600 14px 'Segoe UI',Arial,sans-serif; color:#475569; text-decoration:none; }
+  .hero img { width:100%; border-radius:16px; display:block; margin:16px 0 18px; box-shadow:0 20px 50px rgba(0,0,0,.18); }
+  .hero h1 { font-size:30px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 6px; }
+  .btns a { font:600 15px 'Segoe UI',Arial,sans-serif; text-decoration:none; padding:11px 18px; border-radius:30px; border:1px solid #1b2430; color:#1b2430; }
+  .btns a.main { background:#1b2430; color:#fff; }
+  .card2 { background:#fff; border-radius:16px; padding:26px 30px; margin-top:18px; border:1px solid #e3e7ec; }
+  @media (max-width:640px) { .row, .nums { flex-direction:column; } .card2 { padding:18px; } .hero h1 { font-size:24px; } }
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../#research">← Back to portfolio</a>
+<div class="hero">
+  <img src="cover.png" alt="Research thumbnail: a quantum computer and a decoder audit showing 27 failing pairs before and 0 after certified training">
+  <span class="tag">Research paper · arXiv 2612.11630 · 7 Dec 2026</span>
+  <h1>AI that looks 99.9% right still fails the easy cases. We found those failures and removed them.</h1>
+  <p class="by">Kazi Mahathir Rahman &amp; Kazi Yeasir Arafat · ZynoTech Intelligence</p>
+  <div class="btns">
+    <a class="main" href="https://arxiv.org/abs/2612.11630" target="_blank" rel="noopener">Read the paper on arXiv ↗</a>
+    <a href="research-explained-simply.pdf" target="_blank" rel="noopener">Simple 2-page PDF ↓</a>
+    <a href="https://github.com/ZynoTech-Intelligence/certified-qec-decoders" target="_blank" rel="noopener">Code on GitHub ↗</a>
+  </div>
+</div>
+<div class="card2">
+
+
+
+<p class="big"><b>In one line:</b> Big tech companies use AI to fix errors inside quantum computers. That AI looks almost perfect on average, but we proved it still gets some very simple cases wrong. We built a method that finds every one of those cases and teaches the AI to never fail them again.</p>
+
+<h2><span class="n">1</span>First, what is a quantum computer?</h2>
+<div class="row">
+  <div><h3>💡 A new kind of computer</h3><p>It can solve some problems (new medicines, new materials, security) that normal computers would take thousands of years to solve. Google, IBM and NVIDIA are investing heavily in it.</p></div>
+  <div><h3>⚠️ Its weakness: it is fragile</h3><p>Its tiny parts (called <b>qubits</b>) make small mistakes all the time: heat, noise, even vibration can flip them. Without fixing, the answer becomes garbage.</p></div>
+  <div><h3>🛠️ So it needs a "fixer"</h3><p>Special software called a <b>decoder</b> watches for these mistakes and repairs them, thousands of times per second. New decoders are built with <b>AI</b>.</p></div>
+</div>
+
+<h2><span class="n">2</span>The problem we found</h2>
+<p>Everyone judges these AI fixers by their <b>average score</b> on millions of random tests. But the system makes a clear promise: <b>any 1 or 2 small mistakes must always be fixed</b>, no exceptions. Nobody had checked that promise case by case. We did, and the AI broke it. Here is the idea in everyday terms:</p>
+<svg viewBox="0 0 820 200" role="img" aria-label="Cashier right on random receipts, wrong on 50 plus 50">
+  <rect x="5" y="8" width="395" height="185" rx="14" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="202" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">A cashier checked on random receipts</text>
+  <g font-size="15" fill="#1b2430" text-anchor="middle">
+    <rect x="35" y="55" width="100" height="58" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="85" y="80">৳120 + ৳80</text><text x="85" y="102" fill="#16a34a" font-weight="700">= ৳200 ✓</text>
+    <rect x="152" y="55" width="100" height="58" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="202" y="80">৳35 + ৳15</text><text x="202" y="102" fill="#16a34a" font-weight="700">= ৳50 ✓</text>
+    <rect x="269" y="55" width="100" height="58" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="319" y="80">৳90 + ৳10</text><text x="319" y="102" fill="#16a34a" font-weight="700">= ৳100 ✓</text>
+  </g>
+  <text x="202" y="150" text-anchor="middle" font-size="21" font-weight="800" fill="#16a34a">"99.9% correct!"</text>
+  <text x="202" y="176" text-anchor="middle" font-size="14" fill="#5b6675">This is how AI fixers are normally graded</text>
+  <rect x="420" y="8" width="395" height="185" rx="14" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="617" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#991b1b">We tested every simple receipt, one by one</text>
+  <rect x="552" y="55" width="130" height="58" rx="8" fill="#fff" stroke="#f87171" stroke-width="2"/>
+  <text x="617" y="80" text-anchor="middle" font-size="16">৳50 + ৳50</text>
+  <text x="617" y="102" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="700">= ৳150 ✗</text>
+  <text x="617" y="150" text-anchor="middle" font-size="21" font-weight="800" fill="#dc2626">Wrong, every time</text>
+  <text x="617" y="176" text-anchor="middle" font-size="14" fill="#5b6675">Rare in random tests, so nobody noticed</text>
+</svg>
+<p style="margin-top:6px">We checked <b>every possible pair</b> of mistakes, up to <b>18 million pairs</b> for one system, and found the failures:</p>
+<div class="nums">
+  <div class="num red"><b>27</b><span>pairs a published AI fixer always gets wrong (out of 1,405,326)</span></div>
+  <div class="num red"><b>588</b><span>such pairs in one NVIDIA fixer setup</span></div>
+  <div class="num red"><b>1.86×</b><span>as many mistakes as the older, non-AI method, when the hardware is very good</span></div>
+</div>
+
+<h2><span class="n">3</span>Why this is serious</h2>
+<p>As quantum hardware gets better, random mistakes become rare, so these <b>"always wrong" simple cases become the biggest source of failure</b>. In the paper's tests, once noise is low enough, the "smart" AI fixer becomes <b>worse than the old method</b>. The problem grows exactly where the industry is heading.</p>
+
+<div class="page2">
+<h2><span class="n">4</span>What we built: 2 solutions</h2>
+<svg viewBox="0 0 820 190" role="img" aria-label="Test every case, list failures, retrain, repeat until zero">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <text x="5" y="18" font-size="15" font-weight="700" fill="#0f172a">Solution A: "Certified training" (teach the AI its weak spots)</text>
+  <g font-size="14.5" text-anchor="middle">
+    <rect x="5" y="32" width="190" height="84" rx="12" fill="#eef4ff" stroke="#93c5fd"/>
+    <text x="100" y="64" font-weight="700" fill="#1d4ed8">1. Test every case</text><text x="100" y="88" fill="#334155">all single and</text><text x="100" y="106" fill="#334155">all paired mistakes</text>
+    <rect x="235" y="32" width="190" height="84" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="330" y="64" font-weight="700" fill="#c2410c">2. List the failures</text><text x="330" y="88" fill="#334155">every case the AI</text><text x="330" y="106" fill="#334155">gets wrong</text>
+    <rect x="465" y="32" width="190" height="84" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="560" y="64" font-weight="700" fill="#6d28d9">3. Practise those</text><text x="560" y="88" fill="#334155">retrain the AI on</text><text x="560" y="106" fill="#334155">exactly these cases</text>
+    <rect x="695" y="32" width="120" height="84" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="755" y="70" font-weight="700" fill="#15803d">0 failures</text><text x="755" y="94" fill="#15803d">= certified ✓</text>
+  </g>
+  <line x1="195" y1="74" x2="233" y2="74" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="425" y1="74" x2="463" y2="74" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="655" y1="74" x2="693" y2="74" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M560,116 C560,162 100,162 100,118" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="330" y="182" text-anchor="middle" font-size="13.5" fill="#5b6675">repeat until the list is empty (usually 1 to 4 rounds)</text>
+</svg>
+<div class="row" style="margin-top:8px">
+  <div><h3>🛡️ Solution B: the "safety net"</h3><p>A ready answer sheet for every simple case. If the case is on the sheet, the sheet answers; only harder cases go to the AI. No retraining needed. Like taping a price list to the cashier's counter.</p></div>
+  <div><h3>💻 Done on one laptop</h3><p>All the work ran on a normal laptop with a small 4 GB graphics card. Checking all 18 million pairs took 45 minutes. No supercomputer needed.</p></div>
+</div>
+
+<h2><span class="n">5</span>The results</h2>
+<div class="nums">
+  <div class="num green"><b>5 of 5</b><span>AI training runs fully fixed with our method</span></div>
+  <div class="num red"><b>0 of 4</b><span>fixed with normal retraining (the usual approach does not work)</span></div>
+  <div class="num green"><b>0</b><span>failures left once the safety net is added, for every fixer tested</span></div>
+  <div class="num blue"><b>≈ ½</b><span>the mistakes of the older method, with our fixes (0.46× to 0.51× in tests)</span></div>
+</div>
+
+<h2><span class="n">6</span>Why it matters (beyond quantum)</h2>
+<ul>
+  <li><b>A good average can hide a guaranteed failure.</b> The same is true for AI in banking, health, cars or any software where one repeated mistake is costly.</li>
+  <li><b>We give proof, not just a score.</b> For the cases we cover, we can show the AI <i>never</i> fails. Serious customers and investors look for that kind of guarantee.</li>
+  <li><b>We tested real, public systems</b>, including NVIDIA's, and the paper and code are open, so anyone can check our work.</li>
+</ul>
+
+<h2><span class="n">7</span>Honest limits</h2>
+<table>
+  <tr><td>How far it goes</td><td>Proven for 1 and 2 mistakes at a time, on systems up to size 7. Cases with 3 mistakes were searched, not fully proven.</td></tr>
+  <tr><td>What was tested</td><td>2 types of noise and 2 families of AI fixers so far. More are planned.</td></tr>
+  <tr><td>Real-world gap</td><td>If the real machine behaves differently from the model, the safety net's guarantee can break.</td></tr>
+</table>
+
+<h2><span class="n">8</span>Words to know</h2>
+<table>
+  <tr><td>Qubit</td><td>The tiny working part of a quantum computer. Powerful but easily disturbed.</td></tr>
+  <tr><td>Decoder ("fixer")</td><td>The software that spots and repairs the qubits' mistakes.</td></tr>
+  <tr><td>Certified</td><td>Every possible simple case was tested and none failed.</td></tr>
+  <tr><td>Older method (MWPM)</td><td>The standard non-AI fixer that everyone compares against.</td></tr>
+</table>
+
+<div class="final"><b>The takeaway:</b> AI that looks 99.9% right can still be wrong on the easy cases, every time. We showed how to find every one of those cases and remove them, cheaply, on a laptop.</div>
+<p class="foot">Source: arxiv.org/abs/2612.11630 · Code: github.com/ZynoTech-Intelligence/certified-qec-decoders · All numbers are as stated in the paper.</p>
+</div>
+</div>
+</div></body></html>
