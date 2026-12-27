@@ -219,3 +219,5 @@ img[src*="promotion-v5"]{object-position:18% 45%!important}
 .zt-clients .zc{color:#fff}.zt-clients .zc small{color:rgba(255,255,255,.75)}
 .zt-clients .zc-d{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 @media(max-width:480px){.zcs{gap:8px}}
+
+.proj-ph{display:block;width:100%;aspect-ratio:45/31;object-fit:cover}
