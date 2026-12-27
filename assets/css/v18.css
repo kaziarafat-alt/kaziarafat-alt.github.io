@@ -189,3 +189,21 @@ img[src*="promotion-v5"]{object-position:18% 45%!important}
 .ch-zy li b{color:var(--ink)}
 .ch-more{display:inline-block;margin-top:20px;font:700 15px var(--display);color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .ch-logo[src*="logo-haya"]{padding:0;background:#000;height:44px}
+
+/* ZynoTech products: real screens and logos */
+.zps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.zp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:var(--ink);text-decoration:none}
+.zp-shot{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.zp-logo{height:22px;width:auto;max-width:100%;object-fit:contain}
+.zp-logo[src*="zynonews"]{border-radius:4px}
+.zp-logo[src*="vibecrow"]{height:auto;width:104px;margin-block:5px}
+.zp small{font-size:13px;line-height:1.4;color:var(--muted)}
+.zp-s{font:700 11.5px var(--display);padding:3px 9px;border-radius:99px;margin-top:auto}
+.zp-s.live{background:#d6f5e3;color:#11643b}.zp-s.soon{background:#fff1c2;color:#7a5a00}
+.zps-d{position:relative;margin-top:0}
+.zps-d .zp{background:#fff;border-radius:16px;padding:8px 8px 12px}
+.zp-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.zp-m span{font:700 10px Manrope,sans-serif;color:#fff}
+.zp-m img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:4px}
+@media(max-width:480px){.zps{gap:8px}.zp small{font-size:12px}}
+@media(min-width:861px){.ch-zy{max-width:600px;padding:24px 28px}.ch-zy .ch-top{margin-bottom:12px}.ch-zy h3{font-size:30px}.ch-zy .ch-plain{margin-top:14px}.ch-zy .ch-sub{margin-top:14px}.ch-zy li{font-size:15px}.ch-zy .ch-more{margin-top:14px}}
