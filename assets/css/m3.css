@@ -81,3 +81,6 @@
 #m .m3z .x-num b,#m .m3z .x-dkc.x-num b{animation:m3pop 6s 1 both .4s}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){#m .m3z *{animation:none!important}}
+
+.m3-tl>.x-a{line-height:1.35!important;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.m3-tl>.x-a>*{line-height:1.35!important}

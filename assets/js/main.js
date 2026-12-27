@@ -111,7 +111,7 @@
   /* Story: sticky outfit stage (desktop) */
   const stageImgs = $$('[data-stage]'), dots = $$('.stage-dots i'), yearEl = $('[data-stage-year]');
   function setStage(n, year) {
-    stageImgs.forEach(img => img.classList.toggle('is-on', +img.dataset.stage === n));
+    stageImgs.forEach(img => img.classList.toggle('is-on', +img.dataset.stage === Math.min(n, stageImgs.length - 1)));
     $$('.chapter').forEach(c => c.classList.toggle('active', +c.dataset.ch === n));
     dots.forEach((d, i) => d.classList.toggle('on', i === n));
     if (yearEl && yearEl.textContent !== year) { yearEl.style.opacity = 0; setTimeout(() => { yearEl.textContent = year; yearEl.style.opacity = 1; }, 200); }
